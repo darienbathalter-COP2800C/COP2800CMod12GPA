@@ -5,6 +5,9 @@
 
 package edu.fscj.cop2800c.penguin;
 
+import java.util.ArrayList;
+import edu.fscj.cop2800c.util.DataWrapper;
+
 public class PalmerPenguins {
     public static void main(String[] args) {
         int numPenguins = 0;
@@ -103,6 +106,23 @@ public class PalmerPenguins {
                 System.out.println(e + ": sample = " + sample);
             }
         }
-        
+
+        // Test the DataWrapper with a subset of the penguins
+        final int SUBSET_SIZE = 8;
+        ArrayList<DataWrapper<Penguin>> wrappedList = new ArrayList<>();
+
+        // Wrap each penguin in the subset and add it to the list
+        for (int sample = 1; sample <= SUBSET_SIZE; ++sample) {
+            Penguin penguin = analyzer.getPenguinBySampleNum(sample);
+            if (penguin != null) {
+                wrappedList.add(new DataWrapper<>(penguin));
+            }
+        }
+
+        // Display the wrapped penguins if any were found
+        if (!wrappedList.isEmpty()) {
+            System.out.println("Data Wrapper List:");
+            DataWrapper.displayList(wrappedList);
+        }
     }
 }
